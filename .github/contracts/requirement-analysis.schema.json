@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "story_id",
+    "status",
+    "scenarios",
+    "clarifications",
+    "unresolved"
+  ],
+  "properties": {
+    "story_id": {
+      "type": "string"
+    },
+    "sprint_name": {
+      "type": ["string", "null"]
+    },
+    "status": {
+      "enum": ["ready", "needs_clarification", "error"]
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "scenario", "type", "expected", "source"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "type": {
+            "enum": ["positive", "negative", "boundary", "error"]
+          },
+          "expected": {
+            "type": ["string", "null"]
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "clarifications": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "answer"],
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "answer": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["story_id", "status", "findings"],
+  "properties": {
+    "story_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": ["passed", "changes_required", "error"]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule",
+          "test_id",
+          "severity",
+          "issue",
+          "action"
+        ],
+        "properties": {
+          "rule": {
+            "enum": [
+              "traceability",
+              "coverage",
+              "duplicate",
+              "design_quality",
+              "data_validation",
+              "coverage_impact"
+            ]
+          },
+          "test_id": {
+            "type": ["string", "null"]
+          },
+          "severity": {
+            "enum": ["High", "Medium", "Low"]
+          },
+          "issue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["story_id", "status", "test_cases"],
+  "properties": {
+    "story_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": ["completed", "partial", "error"]
+    },
+    "test_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenario_id",
+          "title",
+          "steps",
+          "priority",
+          "owner",
+          "labels"
+        ],
+        "properties": {
+          "scenario_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![Vv][Ee][Rr][Ii][Ff][Yy]\\b).+"
+          },
+          "preconditions": {
+            "type": "string"
+          },
+          "test_data": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["action", "expected"],
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expected": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "priority": {
+            "enum": ["High", "Medium", "Low"]
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "labels": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "enum": ["AI test case", "smoke", "regression"]
+            },
+            "contains": {
+              "const": "AI test case"
+            }
+          },
+          "technique": {
+            "enum": [
+              "Equivalence Partitioning",
+              "Boundary Value Analysis",
+              "Decision Table Testing",
+              "State Transition Testing",
+              "Use Case Testing"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

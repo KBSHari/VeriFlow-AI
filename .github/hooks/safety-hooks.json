@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "python hooks/scripts/destructive_command_guard.py",
+        "timeoutSec": 10
+      },
+      {
+        "type": "command",
+        "command": "python hooks/scripts/env_file_guard.py",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

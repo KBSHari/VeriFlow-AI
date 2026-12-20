@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["story_id", "status", "coverage", "duplicates"],
+  "properties": {
+    "story_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": ["completed", "partial", "error"]
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scenario_id", "test_ids", "result"],
+        "properties": {
+          "scenario_id": {
+            "type": "string"
+          },
+          "test_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "result": {
+            "enum": ["covered", "partial", "missing", "unknown"]
+          },
+          "gap": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "duplicates": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "uniqueItems": true
+      }
+    }
+  }
+}
